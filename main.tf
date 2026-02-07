@@ -14,7 +14,7 @@ provider "aws" {
 
 
 resource "aws_s3_bucket" "terraform_state" {
-  bucket = "Add-bucket-name"
+  bucket = "kenzy-eks-bucket"
 
   lifecycle {
     prevent_destroy = false
@@ -22,10 +22,10 @@ resource "aws_s3_bucket" "terraform_state" {
 }
 
 
-terraform {  
+terraform {
   backend "s3" {  
-    bucket       = "Add-bucket-name"  
-    key          = "Add-path-of-terraform-state-file"
+    bucket       = "kenzy-eks-bucket"  
+    key          = "terraform.tfstate"
     region       = "us-east-1"  
     encrypt      = true  
     use_lockfile = true  #S3 native locking

@@ -1,7 +1,7 @@
 # VPC ID output is essential for associating other resources within the VPC.
 output "vpc_id" {
   description = "VPC ID"
-  value       = 
+  value       = aws_vpc.main.id
 }
 
 # Public subnet IDs are required for routing internet-facing traffic and public services.
